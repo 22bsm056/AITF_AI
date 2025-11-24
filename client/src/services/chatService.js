@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://aitf-assignment-4.onrender.com/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000/api';
 
 class ChatService {
   constructor() {
@@ -37,8 +37,46 @@ class ChatService {
 
   async sendMessage(data) {
     try {
-      const response = await this.api.post('/chat/message', data);
-      return response.data;
+      // Use new LangGraph backend endpoint
+      const response = await this.api.post('/chat', {
+        message: data.message,
+        session_id: data.sessionId,
+        language: data.language || 'ja',
+        category: data.category || null,
+        location: data.location || null
+      });
+      return {
+        success: true,
+        data: {
+          userMessage: {
+            type: 'user',
+            content: data.message,
+            timestamp: new Date()
+          },
+          assistantMessage: {
+            type: 'assistant',
+            content: response.data.message,
+            timestamp: response.data.timestamp || new Date()
+          },
+          weatherData: response.data.weather_data ? {
+            location: {
+              name: response.data.weather_data.location,
+              country: response.data.weather_data.country
+            },
+            current: {
+              temperature: response.data.weather_data.temperature,
+              description: response.data.weather_data.description,
+              humidity: response.data.weather_data.humidity,
+              windSpeed: response.data.weather_data.wind_speed,
+              visibility: response.data.weather_data.visibility ? response.data.weather_data.visibility * 1000 : null,
+              feelsLike: response.data.weather_data.feels_like,
+              sunrise: response.data.weather_data.sunrise,
+              sunset: response.data.weather_data.sunset
+            }
+          } : null,
+          suggestions: response.data.suggestion ? [response.data.suggestion] : null
+        }
+      };
     } catch (error) {
       console.error('Send message error:', error);
       throw error;

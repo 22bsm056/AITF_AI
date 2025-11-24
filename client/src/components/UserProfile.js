@@ -12,7 +12,7 @@ const UserProfile = ({ isOpen, onClose }) => {
     firstName: user?.firstName || '',
     lastName: user?.lastName || '',
     preferences: {
-      language: user?.preferences?.language || 'en',
+      language: user?.preferences?.language || 'ja',
       theme: user?.preferences?.theme || 'travel',
       location: {
         city: user?.preferences?.location?.city || '',
@@ -86,7 +86,7 @@ const UserProfile = ({ isOpen, onClose }) => {
       firstName: user?.firstName || '',
       lastName: user?.lastName || '',
       preferences: {
-        language: user?.preferences?.language || 'en',
+        language: user?.preferences?.language || 'ja',
         theme: user?.preferences?.theme || 'travel',
         location: {
           city: user?.preferences?.location?.city || '',

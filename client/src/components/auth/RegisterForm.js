@@ -13,7 +13,7 @@ const RegisterForm = ({ onSwitchToLogin }) => {
     password: '',
     confirmPassword: '',
     preferences: {
-      language: 'en',
+      language: 'ja',
       theme: 'travel',
       location: {
         city: '',

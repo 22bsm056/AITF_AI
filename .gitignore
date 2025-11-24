@@ -2,7 +2,7 @@
 node_modules/
 */node_modules/
 
-# Environment variables
+# Environment variables (SENSITIVE - DO NOT COMMIT)
 .env
 .env.local
 .env.development.local
@@ -10,6 +10,10 @@ node_modules/
 .env.production.local
 server/.env
 client/.env
+backend-langgraph/.env
+*.env
+!env.example
+!client/.env.example
 
 # Logs
 logs/
@@ -25,11 +29,9 @@ pids/
 *.seed
 *.pid.lock
 
-# Coverage directory used by tools like istanbul
+# Coverage directory
 coverage/
 *.lcov
-
-# nyc test coverage
 .nyc_output
 
 # Dependency directories
@@ -56,7 +58,7 @@ jspm_packages/
 # Yarn Integrity file
 .yarn-integrity
 
-# parcel-bundler cache (https://parceljs.org/)
+# parcel-bundler cache
 .cache
 .parcel-cache
 
@@ -69,7 +71,6 @@ dist
 
 # Gatsby files
 .cache/
-
 
 # Storybook build outputs
 .out
@@ -98,10 +99,39 @@ Thumbs.db
 # Build outputs
 build/
 client/build/
+dist/
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+venv/
+env/
+.venv/
+ENV/
+
+# React build and cache
+client/.env.local
+client/.env.development.local
+client/.env.test.local
+client/.env.production.local
+
+# Large files (optional - uncomment if you want to exclude)
+# package-lock.json
+# client/package-lock.json
+# *.map
+
+# Cloud deployment files
+.gcloudignore
 
 # PM2 files
 .pm2/
 
 # Docker
 .dockerignore
-
